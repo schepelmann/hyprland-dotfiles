@@ -1,0 +1,38 @@
+/*
+*
+* One Light palette (Atom's light counterpart to One Dark)
+* Mapped onto the Catppuccin slot names that waybar/style.css references.
+* One Light has fewer accents than Catppuccin, so some slots reuse a hue.
+*
+*/
+
+@define-color base   #fafafa;
+@define-color mantle #f0f0f0;
+@define-color crust  #e5e5e6;
+
+@define-color text     #383a42;
+@define-color subtext0 #696c77;
+@define-color subtext1 #4f525d;
+
+@define-color surface0 #e5e5e6;
+@define-color surface1 #dbdbdc;
+@define-color surface2 #c8c8ca;
+
+@define-color overlay0 #a0a1a7;
+@define-color overlay1 #8a8b92;
+@define-color overlay2 #696c77;
+
+@define-color blue      #4078f2;
+@define-color lavender  #a626a4;
+@define-color sapphire  #0184bc;
+@define-color sky       #0997b3;
+@define-color teal      #0184bc;
+@define-color green     #50a14f;
+@define-color yellow    #c18401;
+@define-color peach     #986801;
+@define-color maroon    #ca1243;
+@define-color red       #e45649;
+@define-color mauve     #a626a4;
+@define-color pink      #a626a4;
+@define-color flamingo  #986801;
+@define-color rosewater #4f525d;

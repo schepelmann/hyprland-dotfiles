@@ -1,0 +1,3 @@
+-- Per-monitor layout (resolution, position, scale).
+-- Empty on purpose: every screen uses the automatic fallback rule in hyprland.lua.
+-- Arrange your screens with nwg-displays, which overwrites this file.

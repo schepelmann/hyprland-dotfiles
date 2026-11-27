@@ -1,0 +1,84 @@
+/*
+ * Theme for the wallpaper/theme switcher (theme-switcher/pick-wallpaper.sh).
+ * Separate from menu.rasi so the drun launcher keeps its own look: this one
+ * needs a visible mode-switcher tab bar (one tab per theme family, navigated
+ * with Left/Right) and larger wallpaper thumbnails.
+ */
+
+@import "./colors.rasi"
+
+* {
+    font: "Noto Nerd Fonts 18";
+}
+
+window {
+    width: 900;
+    border: 3px;
+    border-color: @selected;
+    background-color: @background;
+    border-radius: 20px;
+    padding: 15px;
+}
+
+mainbox {
+    children: [ mode-switcher, listview ];
+    background-color: @background;
+    spacing: 15px;
+}
+
+/* One tab per theme family; Left/Right moves between them. */
+mode-switcher {
+    background-color: @background;
+    spacing: 8px;
+}
+
+button {
+    padding: 10px;
+    border-radius: 15px;
+    background-color: @background-alt;
+    text-color: @text;
+    cursor: pointer;
+}
+
+button selected {
+    background-color: @selected;
+    text-color: @background;
+}
+
+listview {
+    border: 0px;
+    columns: 1;
+    lines: 4;
+    scrollbar: false;
+    background-color: @background;
+    fixed-height: false;
+    spacing: 8px;
+}
+
+element {
+    padding: 8px;
+    spacing: 15px;
+    border-radius: 15px;
+    background-color: @background;
+    text-color: @text;
+    children: [ element-icon, element-text ];
+}
+
+element-icon {
+    enabled: true;
+    size: 120px;
+    background-color: inherit;
+    vertical-align: 0.5;
+}
+
+element-text {
+    background-color: inherit;
+    text-color: inherit;
+    vertical-align: 0.5;
+    highlight: none;
+}
+
+element selected {
+    background-color: @selected;
+    text-color: @background;
+}

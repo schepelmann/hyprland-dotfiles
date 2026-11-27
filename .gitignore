@@ -1,10 +1,27 @@
+# Allow-list: only these paths are part of the repo.
 /*
 
 !.gitignore
+!README.md
+!install.sh
+!setup/
+!zsh/
 
 !hypr/
-!waybar/
-!wofi/
 !kitty/
-!zsh/
+!quickshell/
 !rofi/
+!theme-switcher/
+!waybar/
+
+# Generated or re-pointed by theme-switcher/apply-theme.sh on every switch
+# (they are not part of the shared config).
+hypr/colors.lua
+hypr/hyprlock-theme.conf
+kitty/current-theme.conf
+quickshell/colors.json
+rofi/colors.rasi
+theme-switcher/current-theme
+waybar/current.css
+
+__pycache__/

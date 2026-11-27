@@ -1,0 +1,37 @@
+/*
+*
+* Tokyo Night Day palette
+* Mapped onto the Catppuccin slot names that waybar/style.css references.
+*
+*/
+
+@define-color base   #e1e2e7;
+@define-color mantle #e9e9ec;
+@define-color crust  #d0d5e3;
+
+@define-color text     #3760bf;
+@define-color subtext0 #848cb5;
+@define-color subtext1 #6172b0;
+
+@define-color surface0 #d5d6db;
+@define-color surface1 #c4c8da;
+@define-color surface2 #a8aecb;
+
+@define-color overlay0 #848cb5;
+@define-color overlay1 #6172b0;
+@define-color overlay2 #9da3c2;
+
+@define-color blue      #2e7de9;
+@define-color lavender  #7847bd;
+@define-color sapphire  #007197;
+@define-color sky       #188092;
+@define-color teal      #118c74;
+@define-color green     #587539;
+@define-color yellow    #8c6c3e;
+@define-color peach     #b15c00;
+@define-color maroon    #c64343;
+@define-color red       #f52a65;
+@define-color mauve     #9854f1;
+@define-color pink      #f52a65;
+@define-color flamingo  #b15c00;
+@define-color rosewater #8c6c3e;

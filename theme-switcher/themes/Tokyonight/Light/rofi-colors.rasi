@@ -1,0 +1,10 @@
+
+* {
+    background:     #e1e2e7FF;
+    background-alt: #d5d6dbFF;
+    foreground:     #2e7de9;
+    text:           #3760bf;
+    selected:       #2e7de9;
+    active:         #2e7de9;
+    urgent:         #f52a65;
+}

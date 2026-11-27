@@ -13,7 +13,7 @@ host=`hostname`
 shutdown='⏻'
 reboot=''
 lock=''
-suspend='💤'
+suspend='⏾'
 logout=''
 
 

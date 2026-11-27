@@ -1,4 +1,4 @@
-@import "frappe.css";
+@import "current.css";
 
 * {
   padding: 0;
@@ -212,4 +212,15 @@ window#waybar {
 tooltip {
     background: @base;
     border: 1px solid @blue;
+}
+
+/* ------ Quickshell timer, right of the clock ------ */
+#custom-timer {
+  color: @yellow;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 0 8px 0 4px;
+}
+#custom-timer.paused {
+  opacity: 0.6;
 }

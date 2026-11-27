@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# waybar custom/timer: remaining time of the Quickshell countdown
+# (quickshell/calendar/Countdown.qml), shown right of the clock.
+# Countdown.qml mirrors its state to $XDG_RUNTIME_DIR/qs-timer as one line:
+#   running <end epoch ms> | paused <seconds left> | idle
+# Empty text while idle, so waybar hides the module.
+enable -f /usr/lib/bash/sleep sleep 2>/dev/null # builtin sleep: no fork per tick
+
+f="${XDG_RUNTIME_DIR:-/run/user/$UID}/qs-timer"
+last=
+
+fmt() {
+    local t=$1 h m s
+    ((h = t / 3600, m = t % 3600 / 60, s = t % 60))
+    if ((h > 0)); then printf '%d:%02d:%02d' "$h" "$m" "$s"; else printf '%02d:%02d' "$m" "$s"; fi
+}
+
+while :; do
+    state=idle val=0 left=
+    [[ -r $f ]] && read -r state val <"$f"
+    case $state in
+    running)
+        now=${EPOCHREALTIME/[.,]/}
+        ((left = (val - now / 1000 + 999) / 1000, left < 0 && (left = 0)))
+        ;;
+    paused) left=$val ;;
+    esac
+
+    if [[ -n $left ]]; then
+        icon=󰔛
+        [[ $state == paused ]] && icon=󰏤
+        tip="타이머 $( [[ $state == paused ]] && echo 일시정지 || echo 실행 중 ) · 클릭: 대시보드 · 우클릭: 일시정지/재개 · 가운데 클릭: 초기화"
+        out="{\"text\":\"$icon  $(fmt "$left")\",\"class\":\"$state\",\"tooltip\":\"$tip\"}"
+    else
+        out='{"text":"","class":"idle"}'
+    fi
+    [[ $out != "$last" ]] && printf '%s\n' "$out" && last=$out
+
+    [[ $state == running ]] && sleep 0.25 || sleep 1
+done
