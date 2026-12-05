@@ -561,10 +561,10 @@ install_gtk_themes() {
         fi
     done
     rm -rf "$tmp"
-    if python3 ~/.config/theme-switcher/make-frappe-gtk.py >/dev/null 2>&1; then
-        ok "Catppuccin Frappé variant built"
+    if python3 ~/.config/theme-switcher/make-gtk-variant.py >/dev/null 2>&1; then
+        ok "Catppuccin Frappé and OneDark variants built"
     else
-        warn "Couldn't build Catppuccin-Frappe-Dark (Catppuccin Dark keeps the default GTK theme)."
+        warn "Couldn't build the Catppuccin Frappé / OneDark GTK variants (those keep the default GTK theme)."
     fi
 }
 
