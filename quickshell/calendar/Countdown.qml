@@ -36,6 +36,13 @@ Singleton {
         return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
     }
 
+    // Spelled out ("2 minutes", "1 hour 30 minutes"), because "02:00" in a
+    // notification could also be read as two hours or a time of day.
+    function describe(secs) {
+        const unit = (n, name) => n > 0 ? [`${n} ${name}${n === 1 ? "" : "s"}`] : [];
+        return [...unit(Math.floor(secs / 3600), "hour"), ...unit(Math.floor(secs % 3600 / 60), "minute"), ...unit(secs % 60, "second")].join(" ");
+    }
+
     function setDuration(secs) {
         if (!active)
             adapter.duration = Math.max(1, Math.min(secs, 99 * 3600 + 59 * 60 + 59));
@@ -87,7 +94,7 @@ Singleton {
         if (silent)
             return;
         Quickshell.execDetached(["sh", "-c", 'pw-play "$1" || paplay "$1"', "sh", sound]);
-        Quickshell.execDetached(["notify-send", "-u", "critical", "-a", "Timer", "-i", "stock_alarm", "타이머 종료", `${format(adapter.total)} 타이머가 끝났습니다`]);
+        Quickshell.execDetached(["notify-send", "-u", "normal", "-a", "Timer", "-i", "stock_alarm", "Timer finished", `Your timer for ${describe(adapter.total)} is up.`]);
     }
 
     function writeBar() {

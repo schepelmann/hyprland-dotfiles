@@ -29,7 +29,7 @@ while :; do
     if [[ -n $left ]]; then
         icon=󰔛
         [[ $state == paused ]] && icon=󰏤
-        tip="타이머 $( [[ $state == paused ]] && echo 일시정지 || echo 실행 중 ) · 클릭: 대시보드 · 우클릭: 일시정지/재개 · 가운데 클릭: 초기화"
+        tip="Timer $( [[ $state == paused ]] && echo paused || echo running ) · Click: dashboard · Right-click: pause/resume · Middle-click: reset"
         out="{\"text\":\"$icon  $(fmt "$left")\",\"class\":\"$state\",\"tooltip\":\"$tip\"}"
     else
         out='{"text":"","class":"idle"}'

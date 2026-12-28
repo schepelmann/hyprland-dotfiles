@@ -10,7 +10,7 @@ import qs.sidebar
 Rectangle {
     id: root
 
-    property bool korean: true
+    property bool korean: false
 
     readonly property int secs: Countdown.remaining
     readonly property var presets: [1, 5, 10, 25, 45]
@@ -183,7 +183,7 @@ Rectangle {
                 model: root.presets
                 Chip {
                     required property int modelData
-                    label: root.korean ? `${modelData}분` : `${modelData} min`
+                    label: root.korean ? `${modelData}분` : `${modelData}m`
                     onClicked: Countdown.setDuration(modelData * 60)
                 }
             }

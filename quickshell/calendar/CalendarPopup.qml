@@ -23,9 +23,9 @@ import qs.sidebar
 PanelWindow {
     id: panel
 
-    // Language of month/day names. The bar is Korean, so is this;
-    // e.g. Qt.locale("de_DE") or Qt.locale("en_US") to change it.
-    readonly property var locale: Qt.locale("ko_KR")
+    // Language of month/day names and labels, independent of the (Korean) bar;
+    // e.g. Qt.locale("de_DE") or Qt.locale("ko_KR") to change it.
+    readonly property var locale: Qt.locale("en_US")
     readonly property bool korean: locale.name.startsWith("ko")
     readonly property int firstDay: locale.firstDayOfWeek % 7 // Qt: Mon=1 … Sun=7
     readonly property real bgOpacity: 0.80

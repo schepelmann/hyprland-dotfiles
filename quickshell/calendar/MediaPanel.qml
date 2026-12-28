@@ -14,7 +14,7 @@ import qs.sidebar
 Rectangle {
     id: root
 
-    property bool korean: true
+    property bool korean: false
 
     readonly property var players: Mpris.players.values
     property string pinned: ""
